@@ -1,17 +1,22 @@
-import { FieldGame } from "./field/game.js?v=spark7";
-import { history as beats } from "./scenes.js?v=spark7";
-import { paint, image, warm } from "./visuals.js?v=spark7";
-import { Soundscape } from "./audio.js?v=spark7";
+import { FieldGame } from "./field/game.js?v=spark8";
+import { history as beats } from "./scenes.js?v=spark8";
+import { paint, image, warm } from "./visuals.js?v=spark8";
+import { Soundscape } from "./audio.js?v=spark8";
 import {
   NEXT_CHAPTER_URL,
   EPILOGUE_URL,
   PREVIEW_URL,
-} from "./config.js?v=spark7";
-import { currentChapter, freshState } from "./field/state.js?v=spark7";
+  FESTIVAL_URL,
+} from "./config.js?v=spark8";
+import {
+  currentChapter,
+  freshState,
+  festivalState,
+} from "./field/state.js?v=spark8";
 import { resetProgress } from "./storage.js";
 import { setupFullscreen } from "./fullscreen.js";
-import { setupActors } from "./actor.js?v=spark7";
-import { Epilogue } from "./epilogue/player.js?v=spark7";
+import { setupActors } from "./actor.js?v=spark8";
+import { Epilogue } from "./epilogue/player.js?v=spark8";
 const $ = (s) => document.querySelector(s);
 const stage = $("#stage"),
   art = $("#art"),
@@ -299,7 +304,18 @@ function route() {
     ep.start(location.hash === PREVIEW_URL, field.s.unlocked.length);
     return;
   }
-  const chapter = location.hash.match(/^#\/chapter-([123])$/);
+  // Festival-only link: wipe earlier progress, credit Chapters 1–2 and open
+  // Chapter 3. The field game rewrites the hash to #/chapter-3, so a reload
+  // continues the same run instead of restarting it.
+  const festival = location.hash === FESTIVAL_URL;
+  if (festival) {
+    if (field.active) field.leave();
+    resetProgress();
+    field.s = festivalState();
+  }
+  const chapter = festival
+    ? [FESTIVAL_URL, "3"]
+    : location.hash.match(/^#\/chapter-([123])$/);
   if (chapter) {
     clearTimeout(idle);
     handoff = true;

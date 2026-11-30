@@ -11,4 +11,7 @@ export const ARCHIVE_BRANCHES = [
 ];
 
 export const EPILOGUE_URL = "#/epilogue";
+// Festival-only entry: a fresh run that starts at Chapter 3 (the three booths)
+// with Chapters 1–2 credited, then continues to the Epilogue.
+export const FESTIVAL_URL = "#/festival";
 export const PREVIEW_URL = "#/epilogue-preview";

@@ -33,6 +33,7 @@ archive, and returns home for the Epilogue.
 | `#/chapter-1` | Forest: three elephant behaviours with documentary photos |
 | `#/chapter-2` | Storehouse: find two objects (bành + đệm) |
 | `#/chapter-3` | Festival hub: rope throw, 12-question quiz, souvenir shop |
+| `#/festival` (short link `festival/`) | **Festival-only run**: wipes progress, credits Chapters 1–2 (3/6, `festivalState()` in `js/field/state.js`), opens Chapter 3, continues to the Epilogue. Rewrites the hash to `#/chapter-3`, so reloads keep the run. |
 | `#/epilogue` | Epilogue E0–E7 (gated until 6/6 branches) |
 | `#/epilogue-preview` | Epilogue preview with a sample 6/6 state |
 

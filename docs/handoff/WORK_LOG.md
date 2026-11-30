@@ -240,3 +240,27 @@ Tested at 780×360 and 1366×768: all Prologue lines and colours, mission
 button, Ama Kông lines, storehouse, rope intro (rank table on lines 2–4),
 6 throws → "Đã ném 6/6 vòng", 2 × 20-point targets, shop layout, fast
 tapping through the Prologue leaves no stray sprite, no console errors.
+## Step 16 — Claude, 2026-11-30 — festival-only link
+
+Request: a separate link/page that starts with the three Chapter 3 mini
+games (before the Epilogue) only.
+
+Changed:
+- `js/config.js`: `FESTIVAL_URL = "#/festival"`.
+- `js/field/state.js`: `festivalState()` — fresh state at the first
+  Chapter 3 beat, `found: 2`, first three branches unlocked.
+- `js/main.js` `route()`: on `#/festival`, `resetProgress()`,
+  `field.s = festivalState()`, then the normal Chapter 3 start. The field
+  game replaces the hash with `#/chapter-3`, so reloads continue the run.
+- New `festival/index.html`: short link that redirects to `../#/festival`.
+- All versioned imports and `index.html` bumped to `?v=spark8`.
+
+Links (live after push):
+- https://mapleleaf3637-design.github.io/tdstkndemo4.github.io/festival/
+- https://mapleleaf3637-design.github.io/tdstkndemo4.github.io/#/festival
+
+Tested at 780×360: with leftover Chapter 2 + Epilogue progress, opening
+`festival/` lands on Chương 3 · 3/6, plays "Đông vui thật!…", reaches the
+hub with three booths and no ✓, old Epilogue progress removed; reload stays
+on the hub; with 6/6 the destination is `#/epilogue`; no console errors.
+The Epilogue's "Chơi lại từ đầu" still restarts the full game (Prologue).

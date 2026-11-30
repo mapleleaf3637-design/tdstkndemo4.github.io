@@ -8,16 +8,16 @@ import {
   questions,
   ranks,
   titles,
-} from "./story.js?v=spark7";
-import { assetUrl, media } from "./media.js?v=spark7";
+} from "./story.js?v=spark8";
+import { assetUrl, media } from "./media.js?v=spark8";
 import {
   currentChapter,
   epilogueDestination,
   loadState,
   saveState,
   unlock,
-} from "./state.js?v=spark7";
-import { control, notebook, pad, panel, photoPage, pic } from "./ui.js?v=spark7";
+} from "./state.js?v=spark8";
+import { control, notebook, pad, panel, photoPage, pic } from "./ui.js?v=spark8";
 import {
   ROPE_THROWS,
   equipment,
@@ -26,7 +26,7 @@ import {
   rope,
   shop,
   storehouse,
-} from "./games.js?v=spark7";
+} from "./games.js?v=spark8";
 
 export class FieldGame {
   constructor(api) {
