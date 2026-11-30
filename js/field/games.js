@@ -1,5 +1,5 @@
-import { pic, control, pad, panel } from "./ui.js?v=spark8";
-import { orders, questions, branches } from "./story.js?v=spark8";
+import { pic, control, pad, panel } from "./ui.js?v=spark9";
+import { orders, questions, branches } from "./story.js?v=spark9";
 // Number of rings in the rope booth (feedback 2026-11-27: 6 rounds).
 export const ROPE_THROWS = 6;
 export const lanes = [

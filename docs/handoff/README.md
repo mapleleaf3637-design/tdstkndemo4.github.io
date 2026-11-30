@@ -33,7 +33,7 @@ archive, and returns home for the Epilogue.
 | `#/chapter-1` | Forest: three elephant behaviours with documentary photos |
 | `#/chapter-2` | Storehouse: find two objects (bành + đệm) |
 | `#/chapter-3` | Festival hub: rope throw, 12-question quiz, souvenir shop |
-| `#/festival` (short link `festival/`) | **Festival-only run**: wipes progress, credits Chapters 1–2 (3/6, `festivalState()` in `js/field/state.js`), opens Chapter 3, continues to the Epilogue. Rewrites the hash to `#/chapter-3`, so reloads keep the run. |
+| `#/festival` (short link `festival/`) | **Festival-only run**: wipes progress, credits Chapters 1–2 (3/6, `festivalState()` in `js/field/state.js`), opens Chapter 3, continues to the Epilogue. Rewrites the hash to `#/chapter-3`, so reloads keep the run. **Locks the tab** (`setFestivalOnly()` in `js/storage.js`): Prologue and Chapters 1–2 cannot be reached — "‹" stops at the first Chapter 3 line (`field.floorBeat`), `#/chapter-1/2` go to Chapter 3, the Prologue/root and the Epilogue's "Chơi lại từ đầu" start a new festival run. The lock ends when the tab is closed; a new tab opens the full game. |
 | `#/epilogue` | Epilogue E0–E7 (gated until 6/6 branches) |
 | `#/epilogue-preview` | Epilogue preview with a sample 6/6 state |
 

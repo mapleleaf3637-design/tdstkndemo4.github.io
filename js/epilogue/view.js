@@ -7,7 +7,7 @@ import {
   comparisons,
   choices,
 } from "./story.js";
-import { ARCHIVE_BRANCHES } from "../config.js?v=spark8";
+import { ARCHIVE_BRANCHES } from "../config.js?v=spark9";
 const img = (id, cls = "", alt = "") =>
   '<img draggable="false" class="' +
   cls +

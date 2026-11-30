@@ -42,6 +42,24 @@ function clearFrom(store) {
   } catch {}
 }
 
+// Festival-only mode (#/festival link): while set, this tab can only play the
+// three Chapter 3 booths and the Epilogue — the Prologue and Chapters 1–2 are
+// locked. Kept outside PROGRESS, so resetProgress() does not clear it; it
+// ends when the tab/browser is closed.
+const MODE_KEY = PREFIX + "mode";
+export function setFestivalOnly() {
+  try {
+    session()?.setItem(MODE_KEY, "festival");
+  } catch {}
+}
+export function isFestivalOnly() {
+  try {
+    return session()?.getItem(MODE_KEY) === "festival";
+  } catch {
+    return false;
+  }
+}
+
 // Forget every chapter and Epilogue checkpoint.
 export function resetProgress() {
   clearFrom(session());

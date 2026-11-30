@@ -1,5 +1,5 @@
-import { asset, ASSETS } from "./assets.js?v=spark8";
-import { ARCHIVE_BRANCHES } from "./config.js?v=spark8";
+import { asset, ASSETS } from "./assets.js?v=spark9";
+import { ARCHIVE_BRANCHES } from "./config.js?v=spark9";
 const node = (tag, cls, text) => {
   const el = document.createElement(tag);
   el.className = cls;

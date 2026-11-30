@@ -264,3 +264,29 @@ Tested at 780×360: with leftover Chapter 2 + Epilogue progress, opening
 hub with three booths and no ✓, old Epilogue progress removed; reload stays
 on the hub; with 6/6 the destination is `#/epilogue`; no console errors.
 The Epilogue's "Chơi lại từ đầu" still restarts the full game (Prologue).
+## Step 17 — Claude, 2026-11-30 — lock the festival link to the three booths
+
+Request: players who use the festival link must only play the three mini
+games, not the Prologue.
+
+Changed:
+- `js/storage.js`: `setFestivalOnly()` / `isFestivalOnly()` — sessionStorage
+  key `tdstkndemo4:mode = "festival"`, outside the progress prefixes so
+  `resetProgress()` keeps it; ends with the tab.
+- `js/field/state.js`: exported `FESTIVAL_BEAT` (first Chapter 3 beat).
+- `js/field/game.js`: `this.floorBeat` (default 0) — `back()` and the "‹"
+  button cannot go below it.
+- `js/main.js` `route()`: `#/festival` sets the lock. While locked,
+  `field.floorBeat = FESTIVAL_BEAT`; `#/chapter-1/2` open Chapter 3; the
+  Prologue/root/any other hash (incl. the Epilogue's "Chơi lại từ đầu",
+  which goes to `#/prologue`) start a new festival run; if the state somehow
+  lacks the Chapter 1–2 credit, it is re-created. The Epilogue stays
+  reachable after the three booths.
+- `storage.js` imports are now versioned everywhere; all versions `spark9`.
+
+Tested (local, 780×360 + default): festival link → Chương 3 · 3/6, "‹"
+disabled on the first line and stops there; `#/prologue`, `#/chapter-1`,
+`#/chapter-2` and the root all stay in Chapter 3; Epilogue ending
+"Chơi lại từ đầu" → new festival run with Epilogue progress cleared; a new
+tab at the root still opens the full game (Prologue 01/09); no console
+errors.

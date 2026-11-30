@@ -8,16 +8,16 @@ import {
   questions,
   ranks,
   titles,
-} from "./story.js?v=spark8";
-import { assetUrl, media } from "./media.js?v=spark8";
+} from "./story.js?v=spark9";
+import { assetUrl, media } from "./media.js?v=spark9";
 import {
   currentChapter,
   epilogueDestination,
   loadState,
   saveState,
   unlock,
-} from "./state.js?v=spark8";
-import { control, notebook, pad, panel, photoPage, pic } from "./ui.js?v=spark8";
+} from "./state.js?v=spark9";
+import { control, notebook, pad, panel, photoPage, pic } from "./ui.js?v=spark9";
 import {
   ROPE_THROWS,
   equipment,
@@ -26,12 +26,15 @@ import {
   rope,
   shop,
   storehouse,
-} from "./games.js?v=spark8";
+} from "./games.js?v=spark9";
 
 export class FieldGame {
   constructor(api) {
     this.api = api;
     this.s = loadState();
+    // Lowest story beat the player may step back to. main.js raises it to the
+    // first Chapter 3 beat in festival-only mode, so "‹" cannot reach Chapter 2.
+    this.floorBeat = 0;
     this.active = false;
     this.remainingAt = 0;
     this.aim = { x: 0.5, y: 0.5 };
@@ -197,7 +200,7 @@ export class FieldGame {
           "</strong></span></div>";
       }
       this.api.speak(b, full);
-      this.api.nav(s.beat === 0, b.place === "store");
+      this.api.nav(s.beat <= this.floorBeat, b.place === "store");
       if (b.place === "store")
         markup += control(
           "open-store",
@@ -326,7 +329,8 @@ export class FieldGame {
     if (s.mode === "intro") {
       if (s.intro === 0) return;
       s.intro--;
-    } else if (s.beat > 0) s.beat--;
+    } else if (s.beat > this.floorBeat) s.beat--;
+    else return;
     this.render(true);
   }
   skipDialogue() {

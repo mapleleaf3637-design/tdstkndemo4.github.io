@@ -1,6 +1,6 @@
-import { beats, branchIds } from "./story.js?v=spark8";
-import { EPILOGUE_URL } from "../config.js?v=spark8";
-import { readProgress, writeProgress } from "../storage.js";
+import { beats, branchIds } from "./story.js?v=spark9";
+import { EPILOGUE_URL } from "../config.js?v=spark9";
+import { readProgress, writeProgress } from "../storage.js?v=spark9";
 const KEY = "tdstkndemo4:field:v1";
 export function freshState() {
   return {
@@ -26,10 +26,11 @@ export function freshState() {
 // Start of Chapter 3 for the festival-only link (#/festival): the first three
 // notebook branches (behaviour, care, domestication) count as earned, the
 // storehouse is marked done, and play begins at the festival arrival lines.
+export const FESTIVAL_BEAT = beats.findIndex((b) => b.chapter === 3);
 export function festivalState() {
   return {
     ...freshState(),
-    beat: beats.findIndex((b) => b.chapter === 3),
+    beat: FESTIVAL_BEAT,
     found: 2,
     unlocked: branchIds.slice(0, 3),
   };
