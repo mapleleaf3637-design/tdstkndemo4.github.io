@@ -1,4 +1,4 @@
-import { asset } from "./assets.js?v=spark9";
+import { asset } from "./assets.js?v=spark10";
 import { epAssets } from "./epilogue/assets.js";
 export class Soundscape {
   constructor() {

@@ -1,5 +1,5 @@
-import { assetUrl, media, photos } from "./media.js?v=spark9";
-import { branches, branchIds } from "./story.js?v=spark9";
+import { assetUrl, media, photos } from "./media.js?v=spark10";
+import { branches, branchIds } from "./story.js?v=spark10";
 export const pad = (n) => String(n).padStart(2, "0");
 export const escapeText = (s) =>
   String(s).replace(

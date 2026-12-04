@@ -290,3 +290,26 @@ disabled on the first line and stops there; `#/prologue`, `#/chapter-1`,
 "Chơi lại từ đầu" → new festival run with Epilogue progress cleared; a new
 tab at the root still opens the full game (Prologue 01/09); no console
 errors.
+## Step 18 — Claude, 2026-12-04 — festival link also locks out the Epilogue
+
+Request: the festival link must not reach the Epilogue; the root link must
+still play the whole game.
+
+Note: step 17 was live from 2026-12-04 06:41 UTC (GitHub Pages deployed it
+days after the push); the user's tab was still on the previous version.
+
+Changed:
+- `js/main.js` `route()`: lock check moved before the Epilogue branch; while
+  locked, `#/epilogue` and `#/epilogue-preview` continue at Chapter 3;
+  sets `field.festivalOnly`.
+- `js/field/game.js`: `this.festivalOnly`. In that mode the 6/6 screen is
+  "Bạn đã hoàn thành ngày hội!" (notebook + "Về sân hội" /
+  "Chơi lại ngày hội" → `#/festival`), the hub button reads
+  "Xem kết quả ngày hội", and `act("epilogue")` does nothing.
+- All versions `spark10`.
+
+Tested locally: festival tab at 6/6 → hub "Xem kết quả ngày hội" → final
+screen without any Epilogue button; `#/epilogue` and `#/epilogue-preview`
+stay in Chương 3 · 6/6; "Chơi lại ngày hội" → new run 3/6. A fresh tab
+(no lock) at 6/6 shows "Tiếp tục đến Epilogue" and enters the Epilogue;
+the Prologue opens normally. No console errors.

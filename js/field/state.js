@@ -1,6 +1,6 @@
-import { beats, branchIds } from "./story.js?v=spark9";
-import { EPILOGUE_URL } from "../config.js?v=spark9";
-import { readProgress, writeProgress } from "../storage.js?v=spark9";
+import { beats, branchIds } from "./story.js?v=spark10";
+import { EPILOGUE_URL } from "../config.js?v=spark10";
+import { readProgress, writeProgress } from "../storage.js?v=spark10";
 const KEY = "tdstkndemo4:field:v1";
 export function freshState() {
   return {

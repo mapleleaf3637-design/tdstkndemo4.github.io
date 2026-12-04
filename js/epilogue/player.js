@@ -1,8 +1,8 @@
 import { scenes, comparisons, comparisonClosing, choices } from "./story.js";
 import { epAssets } from "./assets.js";
-import { bg, preload, view } from "./view.js?v=spark9";
-import { PREVIEW_URL } from "../config.js?v=spark9";
-import { readProgress, writeProgress } from "../storage.js?v=spark9";
+import { bg, preload, view } from "./view.js?v=spark10";
+import { PREVIEW_URL } from "../config.js?v=spark10";
+import { readProgress, writeProgress } from "../storage.js?v=spark10";
 
 const steps = [];
 for (const [scene, chapter] of scenes.entries()) {

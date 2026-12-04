@@ -1,4 +1,4 @@
-import { asset } from "../assets.js?v=spark9";
+import { asset } from "../assets.js?v=spark10";
 
 const url = (file) =>
   new URL("../../assets/epilogue/" + file, import.meta.url).href;

@@ -8,16 +8,16 @@ import {
   questions,
   ranks,
   titles,
-} from "./story.js?v=spark9";
-import { assetUrl, media } from "./media.js?v=spark9";
+} from "./story.js?v=spark10";
+import { assetUrl, media } from "./media.js?v=spark10";
 import {
   currentChapter,
   epilogueDestination,
   loadState,
   saveState,
   unlock,
-} from "./state.js?v=spark9";
-import { control, notebook, pad, panel, photoPage, pic } from "./ui.js?v=spark9";
+} from "./state.js?v=spark10";
+import { control, notebook, pad, panel, photoPage, pic } from "./ui.js?v=spark10";
 import {
   ROPE_THROWS,
   equipment,
@@ -26,7 +26,7 @@ import {
   rope,
   shop,
   storehouse,
-} from "./games.js?v=spark9";
+} from "./games.js?v=spark10";
 
 export class FieldGame {
   constructor(api) {
@@ -35,6 +35,9 @@ export class FieldGame {
     // Lowest story beat the player may step back to. main.js raises it to the
     // first Chapter 3 beat in festival-only mode, so "‹" cannot reach Chapter 2.
     this.floorBeat = 0;
+    // Festival-only link: no Epilogue — the last screen offers a replay
+    // instead (set by main.js route()).
+    this.festivalOnly = false;
     this.active = false;
     this.remainingAt = 0;
     this.aim = { x: 0.5, y: 0.5 };
@@ -256,7 +259,15 @@ export class FieldGame {
       if (mode === "quiz") markup = quiz(s);
       if (["shop", "explain", "request"].includes(mode)) markup = shop(s);
       if (mode === "result") markup = results(s);
-      if (mode === "final")
+      if (mode === "final" && this.festivalOnly)
+        markup =
+          '<section class="field-paper final-book"><small>NGÀY HỘI CỦA BUÔN LÀNG · 6/6</small><h1>Bạn đã hoàn thành ngày hội!</h1>' +
+          notebook(s) +
+          '<p>Ba gian hàng đã giúp bạn ghi thêm ba trang sổ tay về xã hội, văn hóa và kinh tế gắn với voi ở Buôn Đôn.</p><div class="actions">' +
+          control("hub", "Về sân hội", "secondary") +
+          control("festival-restart", "Chơi lại ngày hội") +
+          "</div></section>";
+      else if (mode === "final")
         markup =
           '<section class="field-paper final-book"><small>ELEPHANT ARCHIVE · 6/6</small><h1>Hồ sơ voi đã hoàn chỉnh</h1>' +
           notebook(s) +
@@ -302,7 +313,10 @@ export class FieldGame {
         .join("") +
       '</div><div class="hub-foot">' +
       (s.unlocked.length === 6
-        ? control("final", "Mở hồ sơ hoàn chỉnh")
+        ? control(
+            "final",
+            this.festivalOnly ? "Xem kết quả ngày hội" : "Mở hồ sơ hoàn chỉnh",
+          )
         : "Chọn một gian hàng. Bạn có thể ghé từng sạp theo bất kỳ thứ tự nào.") +
       "</div>"
     );
@@ -480,7 +494,12 @@ export class FieldGame {
       case "final":
         if (s.unlocked.length === 6) s.mode = "final";
         break;
+      case "festival-restart":
+        // New festival run (main.js route() handles #/festival).
+        location.hash = "#/festival";
+        return;
       case "epilogue": {
+        if (this.festivalOnly) return;
         const url = epilogueDestination(s);
         if (url) location.assign(url);
         return;

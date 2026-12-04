@@ -1,27 +1,27 @@
-import { FieldGame } from "./field/game.js?v=spark9";
-import { history as beats } from "./scenes.js?v=spark9";
-import { paint, image, warm } from "./visuals.js?v=spark9";
-import { Soundscape } from "./audio.js?v=spark9";
+import { FieldGame } from "./field/game.js?v=spark10";
+import { history as beats } from "./scenes.js?v=spark10";
+import { paint, image, warm } from "./visuals.js?v=spark10";
+import { Soundscape } from "./audio.js?v=spark10";
 import {
   NEXT_CHAPTER_URL,
   EPILOGUE_URL,
   PREVIEW_URL,
   FESTIVAL_URL,
-} from "./config.js?v=spark9";
+} from "./config.js?v=spark10";
 import {
   currentChapter,
   freshState,
   festivalState,
   FESTIVAL_BEAT,
-} from "./field/state.js?v=spark9";
+} from "./field/state.js?v=spark10";
 import {
   resetProgress,
   setFestivalOnly,
   isFestivalOnly,
-} from "./storage.js?v=spark9";
+} from "./storage.js?v=spark10";
 import { setupFullscreen } from "./fullscreen.js";
-import { setupActors } from "./actor.js?v=spark9";
-import { Epilogue } from "./epilogue/player.js?v=spark9";
+import { setupActors } from "./actor.js?v=spark10";
+import { Epilogue } from "./epilogue/player.js?v=spark10";
 const $ = (s) => document.querySelector(s);
 const stage = $("#stage"),
   art = $("#art"),
@@ -300,7 +300,20 @@ function route() {
   if (modal.open) closeDialog();
   finishTyping();
   ep.leave();
-  if ([EPILOGUE_URL, PREVIEW_URL].includes(location.hash)) {
+  // Festival-only link (#/festival): this tab is locked to the three Chapter 3
+  // booths (js/storage.js setFestivalOnly). The Prologue, Chapters 1–2 and the
+  // Epilogue are not reachable; the full game stays available from the root
+  // link in a new tab. Entering it wipes earlier progress and credits
+  // Chapters 1–2. The field game rewrites the hash to #/chapter-3, so a reload
+  // continues the same run.
+  //   locked + #/chapter-1/-2 or #/epilogue(-preview) → continue at Chapter 3
+  //   locked + Prologue / other hash                  → a new festival run
+  if (location.hash === FESTIVAL_URL) setFestivalOnly();
+  const locked = isFestivalOnly();
+  field.floorBeat = locked ? FESTIVAL_BEAT : 0;
+  field.festivalOnly = locked;
+  const epilogueHash = [EPILOGUE_URL, PREVIEW_URL].includes(location.hash);
+  if (epilogueHash && !locked) {
     clearTimeout(idle);
     if (field.active) field.leave();
     handoff = false;
@@ -309,17 +322,8 @@ function route() {
     ep.start(location.hash === PREVIEW_URL, field.s.unlocked.length);
     return;
   }
-  // Festival-only link (#/festival): this tab is locked to the three Chapter 3
-  // booths and the Epilogue (js/storage.js setFestivalOnly). Entering it wipes
-  // earlier progress and credits Chapters 1–2. The field game rewrites the
-  // hash to #/chapter-3, so a reload continues the same run.
-  //   locked + #/chapter-1 or -2      → continue at Chapter 3
-  //   locked + Prologue / other hash  → a new festival run (this is also what
-  //                                     the Epilogue's "Chơi lại từ đầu" does)
-  if (location.hash === FESTIVAL_URL) setFestivalOnly();
-  const locked = isFestivalOnly();
-  field.floorBeat = locked ? FESTIVAL_BEAT : 0;
-  const asked = location.hash.match(/^#\/chapter-([123])$/);
+  const asked =
+    location.hash.match(/^#\/chapter-([123])$/) || (locked && epilogueHash);
   const festival =
     location.hash === FESTIVAL_URL ||
     (locked && !asked) ||
